@@ -86,9 +86,9 @@ Verbatim turns raw customer-discovery transcripts (`.vtt`, `.srt`, `.txt`, paste
 `python`, `fastapi`, `langgraph`, `sqlmodel`, `sqlite`, `presidio`, `spacy`, `rapidfuzz`, `faster-whisper`, `ffmpeg`, `groq`, `ollama`, `nextjs`, `typescript`, `tailwindcss`, `vitest`, `playwright`, `docker`
 
 ## Try It Out Links (Paste into Devpost "Try it out" Section)
-- **Hosted Demo (No Signup Required):** `[ADD VERCEL DEMO URL]`
+- **Hosted Demo (No Signup Required):** https://verbatim-khaki-seven.vercel.app
 - **Hosted Backend API (HF Space):** `[ADD HUGGING FACE SPACE URL]`
-- **Public GitHub Repository:** `[ADD GITHUB REPO URL]`
+- **Public GitHub Repository:** https://github.com/rohanjain1648/verbatim
 - **Demo Video (YouTube, ≤ 3:00):** `[ADD YOUTUBE VIDEO URL]`
 
 ## Pre-Submission Checklist (Spec §10)

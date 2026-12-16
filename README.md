@@ -2,6 +2,9 @@
 
 > **Zero fabricated quotes · Zero LLM numbers · Blind founder checkpoints · €0.00 runtime cost (Groq free tier + local Ollama).**
 
+**Live demo:** https://verbatim-khaki-seven.vercel.app · **Code:** https://github.com/rohanjain1648/verbatim
+
+
 **Verbatim** is an open-weight, privacy-first customer-discovery agent built around Rob Fitzpatrick's *The Mom Test*. It turns raw customer interviews (transcripts or audio) into quote-verified, strength-graded evidence cards (`L0` Compliment → `L5` Commitment), then guides founders through server-enforced cognitive checkpoints (**Blind Verdict**, **Steelman the No**, **Bias Mirror**, **Decisions with Tripwires**, and an **Approval Queue**).
 
 ---
