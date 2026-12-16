@@ -1,0 +1,41 @@
+engine: kokoro-82m
+fallback_engine: piper
+sample_rate: 16000
+pause_ms: 400
+speakers:
+  Rohan:
+    voice: am_adam
+    pitch_hz: 135
+    lang: en
+  Claire:
+    voice: af_bella
+    pitch_hz: 210
+    lang: en
+  Thomas:
+    voice: bm_george
+    pitch_hz: 120
+    lang: en
+  Nadia:
+    voice: af_sarah
+    pitch_hz: 225
+    lang: en
+  Henri:
+    voice: am_michael
+    pitch_hz: 110
+    lang: en
+  Sébastien:
+    voice: bm_lewis
+    pitch_hz: 130
+    lang: en
+  Élodie:
+    voice: bf_emma
+    pitch_hz: 205
+    lang: en
+  Karim:
+    voice: am_fenrir
+    pitch_hz: 125
+    lang: en
+  Chantal:
+    voice: ff_siwis
+    pitch_hz: 215
+    lang: fr

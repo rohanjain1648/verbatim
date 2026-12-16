@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ report.project_name }} — Evidence Report</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; color: #1c1917; line-height: 1.55; }
+    h1, h2, h3 { font-family: system-ui, sans-serif; }
+    .card { border-left: 3px solid #78716c; padding-left: 0.9rem; margin: 0.8rem 0; }
+    .meta { color: #57534e; font-size: 0.9rem; font-family: system-ui, sans-serif; }
+    .translation { color: #57534e; font-style: italic; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>{{ report.project_name }}</h1>
+  <p>{{ report.idea }}</p>
+
+  <h2>Hypotheses</h2>
+  {% for h in report.hypotheses %}
+  <section>
+    <h3>{{ h.code }}: {{ h.statement }}</h3>
+    <p class="meta">
+      Agent verdict: <strong>{{ (h.latest_agent or {}).get("verdict", "Not enough evidence") }}</strong>
+      {% if h.latest_final %} · Founder final: <strong>{{ h.latest_final.get("verdict") }}</strong>{% endif %}
+    </p>
+    {% if h.founder_response %}
+    <p><em>Answer to Steelman the No:</em> {{ h.founder_response }}</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  {% if report.decision %}
+  <h2>Decision</h2>
+  <p><strong>{{ report.decision.choice }}</strong> ({{ report.decision.status }}): {{ report.decision.rationale }}</p>
+  {% endif %}
+
+  {% if report.language_bank %}
+  <h2>Customer Language Bank</h2>
+  {% for item in report.language_bank %}
+  <div class="card">
+    <blockquote>“{{ item.quote }}”</blockquote>
+    <div class="meta">{{ item.interview_pseudonym }} · {{ item.kinds | join(", ") }}</div>
+    {% if item.translation_en %}
+    <div class="translation">{{ translation_label }}: {{ item.translation_en }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+</body>
+</html>

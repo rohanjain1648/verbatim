@@ -1,0 +1,18 @@
+# Keep local interview data, sandboxes and caches out of the image.
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.git
+.remember
+.superpowers
+.space-build
+frontend
+data/*.db
+data/*.db-*
+!data/demo_seed.db
+data/sandboxes
+data/uploads
+data/audio
+evals/work

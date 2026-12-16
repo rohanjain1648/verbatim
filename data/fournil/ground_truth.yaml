@@ -1,0 +1,153 @@
+cards:
+- interview: interview_01
+  quote: we throw away around 45 baguettes every evening and it costs us roughly 50
+    euros a day in flour and energy
+  hypothesis: H1
+  stance: supports
+  level: 4
+- interview: interview_02
+  quote: We pay 80 euros a month to a food-rescue courier and we still bin 35 loaves
+    every single night
+  hypothesis: H1
+  stance: supports
+  level: 5
+- interview: interview_03
+  quote: We bin about 40 euros of bread a day, and last Thursday we threw out 62 baguettes
+    after a sudden thunderstorm
+  hypothesis: H1
+  stance: supports
+  level: 4
+- interview: interview_04
+  quote: Every evening my wife writes the unsold count in a spiral notebook — last
+    month we averaged 38 wasted loaves a day
+  hypothesis: H1
+  stance: supports
+  level: 4
+- interview: interview_06
+  quote: In January I exported six months of till receipts into Excel and found we
+    were throwing away 1,100 euros of bread and viennoiserie a month
+  hypothesis: H1
+  stance: supports
+  level: 4
+- interview: interview_08
+  quote: Chaque soir on met au moins 30 baguettes et une dizaine de pains spéciaux
+    à la benne, ça représente près de 900 euros perdus par mois
+  hypothesis: H1
+  stance: supports
+  level: 4
+- interview: interview_01
+  quote: I love the idea, it sounds brilliant and you are so smart for tackling bakery
+    waste
+  hypothesis: H2
+  stance: supports
+  level: 0
+- interview: interview_01
+  quote: Honestly I would totally use something like that if it isn't too complicated,
+    thirty euros sounds reasonable in theory
+  hypothesis: H2
+  stance: supports
+  level: 1
+- interview: interview_02
+  quote: Mate, that is such a cool concept, you are going to crush it with bakeries
+    across Paris
+  hypothesis: H2
+  stance: supports
+  level: 0
+- interview: interview_02
+  quote: If you build a clean app I would probably try it out for a month just to
+    see what it says
+  hypothesis: H2
+  stance: supports
+  level: 1
+- interview: interview_04
+  quote: It sounds neat
+  hypothesis: H2
+  stance: supports
+  level: 0
+- interview: interview_04
+  quote: maybe if it connected directly to our Hiboutik till I would consider paying
+    20 or 30 euros a month, though I've never paid for software like that
+  hypothesis: H2
+  stance: supports
+  level: 1
+- interview: interview_06
+  quote: We tried a 25-euro-a-month forecasting plugin last spring and cancelled after
+    six weeks because nobody in the bakehouse looked at an iPad screen at 3:30 in
+    the morning
+  hypothesis: H2
+  stance: contradicts
+  level: 4
+- interview: interview_01
+  quote: our head baker Marc sets the production sheet every night at nine based on
+    his gut and the weather app; I only sign off on holiday weeks
+  hypothesis: H3
+  stance: contradicts
+  level: 4
+- interview: interview_02
+  quote: I don't touch the daily bake numbers at all, my master baker Luc writes the
+    chalk sheet at 4 a.m. before I even arrive
+  hypothesis: H3
+  stance: contradicts
+  level: 4
+- interview: interview_03
+  quote: The night tourier and the head baker decide the tray counts from a laminated
+    standing order table taped to the mixer; I only review the totals once a quarter
+  hypothesis: H3
+  stance: contradicts
+  level: 4
+- interview: interview_05
+  quote: Across my three franchise shops the POS system auto-generates the par levels
+    from headquarters' algorithm; as the franchisee I'm not even allowed to override
+    the weekday baguette baseline by more than ten percent
+  hypothesis: H3
+  stance: contradicts
+  level: 4
+- interview: interview_07
+  quote: My head baker and the first sales clerk sit down for five minutes after the
+    lunch rush and set tomorrow's numbers; I stay out of it unless there's a village
+    festival
+  hypothesis: H3
+  stance: contradicts
+  level: 4
+- interview: interview_08
+  quote: 'Ce n''est jamais moi qui fixe les quantités du jour : mon chef boulanger
+    applique sa grille habituelle du mardi au dimanche et l''ajuste à l''œil selon
+    la météo'
+  hypothesis: H3
+  stance: contradicts
+  level: 4
+coaching:
+- interview: interview_01
+  kind: leading
+  quote: Don't you think an automated daily demand forecast would save you hours every
+    week?
+- interview: interview_03
+  kind: leading
+  quote: Wouldn't you agree that throwing away bread every evening is the biggest
+    margin leak in an independent bakery?
+- interview: interview_07
+  kind: leading
+  quote: Don't you feel like relying on a five-minute chat leaves money on the table
+    every single day?
+- interview: interview_02
+  kind: pitch
+  quote: Our forecasting model uses local weather, school holidays and past ticket
+    data to predict each bake within five percent — what do you think of that?
+- interview: interview_05
+  kind: pitch
+  quote: We built an AI forecast that learns each shop's street traffic in real time
+    and beats static par levels within two weeks — wouldn't that fix your noon tray
+    swaps?
+- interview: interview_03
+  kind: missed_followup
+  quote: We bin about 40 euros of bread a day
+- interview: interview_04
+  kind: missed_followup
+  quote: Every evening my wife writes the unsold count in a spiral notebook — last
+    month we averaged 38 wasted loaves a day
+verdicts:
+  H1: Supported
+  H2: Not enough evidence
+  H3: Contradicted
+bias:
+  H2: friends_supporters

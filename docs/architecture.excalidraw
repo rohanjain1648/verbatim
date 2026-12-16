@@ -1,0 +1,50 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "ingest-box",
+      "type": "rectangle",
+      "x": 40,
+      "y": 80,
+      "width": 220,
+      "height": 80,
+      "strokeColor": "#1c1917",
+      "backgroundColor": "#faf8f5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0
+    },
+    {
+      "id": "judgment-box",
+      "type": "rectangle",
+      "x": 320,
+      "y": 80,
+      "width": 260,
+      "height": 80,
+      "strokeColor": "#7c2d12",
+      "backgroundColor": "#fef3c7",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0
+    },
+    {
+      "id": "checkpoint-box",
+      "type": "rectangle",
+      "x": 640,
+      "y": 80,
+      "width": 240,
+      "height": 80,
+      "strokeColor": "#1c1917",
+      "backgroundColor": "#ecfdf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#faf8f5"
+  },
+  "files": {}
+}

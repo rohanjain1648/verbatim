@@ -1,0 +1,27 @@
+name: Fournil
+idea: Daily bread-demand forecasting for independent French bakeries
+segments:
+  - independent
+  - franchise
+  - village
+interviewer_name: Rohan
+privacy_mode: standard
+hypotheses:
+  - code: H1
+    type: problem
+    statement: Unsold bread is a costly daily pain for independent bakeries
+    k_threshold: 3
+    falsify_text: Fewer than 3 independent bakers describe unsold bread as a concrete daily cost or behaviour
+    prior_confidence: 75
+  - code: H2
+    type: wtp
+    statement: Bakery owners would pay €30/month for demand forecasting
+    k_threshold: 3
+    falsify_text: Fewer than 3 owners show money-level commitment or past spending on forecasting
+    prior_confidence: 70
+  - code: H3
+    type: customer
+    statement: The owner personally decides daily production quantities
+    k_threshold: 3
+    falsify_text: In 3 or more bakeries the head baker or a standing formula sets the bake, not the owner
+    prior_confidence: 65
