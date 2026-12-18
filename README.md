@@ -220,7 +220,7 @@ npm run dev
 
 ### 7.3 Hosted Sandbox Mode (`VERBATIM_MODE=hosted`)
 
-Used for the public demo deployment (Hugging Face Spaces Docker backend + Vercel frontend):
+Used for the public demo deployment (Docker backend on Render's free tier at https://verbatim-c0ru.onrender.com, built from the root `Dockerfile` / `render.yaml`, plus the Vercel frontend; the same image also runs as a Hugging Face Docker Space via `scripts/deploy_space.py`):
 - Requires an `X-Verbatim-Session` (UUIDv4) header on every API call (automatically generated and persisted in `localStorage` by `frontend/src/lib/session.ts`).
 - On first request for a session, `data/demo_seed.db` is copied to `data/sandboxes/{session_id}.db`. Expired sandboxes (`> 24h`) are cleaned up automatically by `cleanup_sandboxes`.
 - File uploads and pasted transcripts return `403 "Uploads are available in the local install — see README"`.

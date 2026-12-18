@@ -1,6 +1,6 @@
 PYTHON ?= backend/.venv/Scripts/python
 PROFILE ?= groq
-API_URL ?= https://rohanjain1648-verbatim.hf.space
+API_URL ?= https://verbatim-c0ru.onrender.com
 
 .PHONY: eval frugality-table demo-seed local e2e-backend airplane-check deploy-space deploy-web
 

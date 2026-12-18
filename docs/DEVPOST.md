@@ -57,7 +57,7 @@ Verbatim turns raw customer-discovery transcripts (`.vtt`, `.srt`, `.txt`, paste
 - **10 explicit Human Judgment Checkpoints ("Critical Thinking by Design"):** From pre-registration locking and one-by-one card review to Blind Verdicts, Steelman the No, exact-fraction Bias Mirror observations, structured Tripwires, and PII-checked exports—documented in `docs/HUMAN_JUDGMENT.md`.
 - **€0.00 runtime cost and true Airplane Mode:** Works on free tiers or completely offline on local open-weight models (`make airplane-check` refuses all non-loopback network connections).
 - **Realistic bilingual benchmark (`Fournil`):** Eight synthetic, roughly 9-minute bakery discovery interviews (`7 EN`, `1 FR`, plus 3 live-run extras; the 7 English interviews also have spoken audio rendered with offline text-to-speech, while the French one has no audio yet) engineered with planted ground truth (`H1: Supported`, `H2: Not enough evidence` Compliment Trap with friend skew, `H3: Contradicted`, plus leading questions, pitches, and missed follow-ups).
-- **Automated verification & accessibility checks:** Backend tests (`pytest` + `ruff`) and frontend component tests (`Vitest` + Testing Library) run in GitHub Actions CI on every push. We also wrote a Playwright end-to-end test for the Compliment Trap flow and WCAG 2.2 AA accessibility scans (`@axe-core/playwright`); these need the real demo data and have not yet been run against the hosted demo.
+- **Automated verification & accessibility checks:** Backend tests (`pytest` + `ruff`) and frontend component tests (`Vitest` + Testing Library) run in GitHub Actions CI on every push. We also wrote a Playwright end-to-end test for the Compliment Trap flow and WCAG 2.2 AA accessibility scans (`@axe-core/playwright`). On 2026-12-18 we ran them against the hosted demo (Vercel + Render, real Groq-built seed): the end-to-end test (blind call, reveal, Bias Mirror, Steelman gate) and all 8 page-level axe scans passed. They are run by hand, not in CI.
 
 ### What we learned
 - **Friction can be a feature:** Hiding the AI's verdict until a founder commits to a blind call—and requiring a written rebuttal to *Steelman the No*—fundamentally changes how founders interact with research, turning passive reading into active critical thinking.
@@ -89,7 +89,7 @@ python, fastapi, langgraph, sqlmodel, sqlite, presidio, spacy, rapidfuzz, faster
 
 ## Try It Out Links (Paste into Devpost "Try it out" Section)
 - **Hosted Demo (No Signup Required):** https://verbatim-khaki-seven.vercel.app
-- **Hosted Backend API (HF Space):** `[ADD HUGGING FACE SPACE URL]`
+- **Hosted Backend API (Render, free tier; sleeps when idle, about a minute to wake):** https://verbatim-c0ru.onrender.com/api/health
 - **Public GitHub Repository:** https://github.com/rohanjain1648/verbatim
 - **Demo Video (YouTube, ≤ 3:00):** `[ADD YOUTUBE VIDEO URL]`
 
@@ -97,6 +97,6 @@ python, fastapi, langgraph, sqlmodel, sqlite, presidio, spacy, rapidfuzz, faster
 - [ ] Team has **2–4 enrolled higher-ed students** listed on Devpost.
 - [ ] Cover image uploaded (`docs/cover.png`) + UI screenshots / `docs/architecture.png` added to the Devpost gallery.
 - [ ] YouTube demo video uploaded (≤ 3:00, following `docs/VIDEO_SCRIPT.md`).
-- [ ] Hosted Vercel + Hugging Face Space demo URLs live and tested (`PLAYWRIGHT_BASE_URL=<url> npx playwright test e2e/compliment-trap.spec.ts`).
+- [x] Hosted Vercel + Render demo URLs live and tested (2026-12-18: e2e + 8 axe scans passed) (`PLAYWRIGHT_BASE_URL=<url> npx playwright test e2e/compliment-trap.spec.ts`).
 - [ ] Public GitHub repo verified clean of secrets (`git log -p` has no `gsk_` keys).
 - [ ] Optional before final deadline (2026-12-18 17:00 Paris): run `make eval PROFILE=groq` + `make demo-seed` + `python scripts/disclosure_stats.py data/demo_seed.db` and update `evals/results/FRUGALITY.md`, `docs/AI_DISCLOSURE.md`, and `docs/DEVPOST.md` with your live measured numbers.
