@@ -11,7 +11,7 @@ export function CoachingPanel({ notes }: CoachingPanelProps) {
   return (
     <section
       aria-label="Interviewer coaching notes"
-      className="space-y-2 rounded border border-stone-300 bg-white p-4 text-xs"
+      className="space-y-2 rounded-card border border-stone-300/80 bg-white shadow-soft p-4 text-xs"
     >
       <h2 className="font-serif text-base font-bold text-stone-900">
         Interviewer Coaching

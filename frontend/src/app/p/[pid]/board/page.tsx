@@ -59,7 +59,7 @@ export default function BoardPage() {
             const colCards = cards.filter((c) => c.hypothesis_id === h.id);
             return (
               <section key={h.id} className="space-y-3">
-                <div className="flex items-center justify-between rounded border border-stone-300 bg-white p-3">
+                <div className="flex items-center justify-between rounded-card border border-stone-300/80 bg-white shadow-soft p-3">
                   <div>
                     <h2 className="font-serif text-base font-bold text-stone-900">
                       {h.code}: {h.statement}

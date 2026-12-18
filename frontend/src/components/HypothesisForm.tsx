@@ -56,7 +56,7 @@ export function HypothesisForm({
           prior_confidence: priorConfidence,
         });
       }}
-      className="space-y-4 rounded border border-stone-300 bg-white p-5"
+      className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-5"
     >
       {isLocked && (
         <div className="flex items-center justify-between rounded bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">

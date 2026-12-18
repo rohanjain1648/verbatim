@@ -48,7 +48,7 @@ export function ActionQueue({
         return (
           <article
             key={action.id}
-            className="space-y-3 rounded border border-stone-300 bg-white p-5"
+            className="space-y-3 rounded-card border border-stone-300/80 bg-white shadow-soft p-5"
           >
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold uppercase text-stone-700">

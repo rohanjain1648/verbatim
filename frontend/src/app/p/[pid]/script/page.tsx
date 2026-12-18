@@ -61,7 +61,7 @@ export default function ScriptPage() {
             {flags.map((f, i) => (
               <li
                 key={i}
-                className="rounded border border-stone-300 bg-white p-4 text-sm"
+                className="rounded-card border border-stone-300/80 bg-white shadow-soft p-4 text-sm"
               >
                 <p className="font-medium text-stone-900">
                   [{f.kind.toUpperCase()}] {f.text}

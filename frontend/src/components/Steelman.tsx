@@ -18,11 +18,11 @@ export function Steelman({
   required,
 }: SteelmanProps) {
   return (
-    <section className="space-y-4 rounded border border-stone-300 bg-white p-6">
+    <section className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-6">
       <h2 className="font-serif text-xl font-bold text-stone-900">
         Steelman the No
       </h2>
-      <p className="font-serif text-base leading-relaxed text-stone-900">
+      <p className="text-base leading-relaxed text-stone-900">
         {text}
       </p>
       {citedCardIds.length > 0 && (

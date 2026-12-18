@@ -15,7 +15,7 @@ export function Reveal({ agent, withEdits, narrative }: RevealProps) {
   const editsMoved = withEdits && withEdits.verdict !== agent.verdict;
 
   return (
-    <section className="space-y-4 rounded border border-stone-300 bg-white p-6">
+    <section className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-serif text-xl font-bold text-stone-900">
           2. Agent Verdict (computed by code)
@@ -49,7 +49,7 @@ export function Reveal({ agent, withEdits, narrative }: RevealProps) {
         </tbody>
       </table>
 
-      <p className="font-serif text-base leading-relaxed text-stone-900">
+      <p className="text-base leading-relaxed text-stone-900">
         {narrative}
       </p>
 

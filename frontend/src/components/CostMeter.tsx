@@ -13,16 +13,14 @@ export function CostMeter({ data }: CostMeterProps) {
 
   return (
     <div
-      className="inline-flex items-center gap-3 rounded border border-stone-300 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 tabular-nums"
+      className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-stone-300 bg-white/70 px-3 py-1 text-xs font-medium text-stone-700 tabular-nums"
       aria-label="Frugality and token cost meter"
     >
       <span className="font-semibold text-stone-900">€0.00</span>
       <span aria-hidden="true">·</span>
       <span>{formattedTokens} tokens</span>
       <span aria-hidden="true">·</span>
-      <span>
-        {data.calls} calls ({data.cache_hits} cached)
-      </span>
+      <span title={`${data.cache_hits} answered from cache`}>{data.calls} calls</span>
     </div>
   );
 }

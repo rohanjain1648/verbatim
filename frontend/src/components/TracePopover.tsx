@@ -42,7 +42,7 @@ export function TracePopover({ cardId, model, promptVersion }: TracePopoverProps
         <span
           role="dialog"
           aria-label={`Trace for card ${cardId}`}
-          className="absolute left-0 z-20 mt-1 block w-72 rounded border border-stone-300 bg-white p-3 text-stone-800 shadow-lg"
+          className="absolute left-0 z-20 mt-1 block w-72 rounded-card border border-stone-300/80 bg-white shadow-soft p-3 text-stone-800 shadow-lg"
         >
           {error && <span className="block text-red-700">{error}</span>}
           {!error && !trace && <span className="block">Loading trace…</span>}

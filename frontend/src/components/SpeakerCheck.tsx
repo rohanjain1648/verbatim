@@ -50,7 +50,7 @@ export function SpeakerCheck({
     <form
       onSubmit={handleSubmit}
       aria-label={`Speaker check for interview ${interviewId}`}
-      className="space-y-4 rounded border border-stone-300 bg-white p-5"
+      className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-5"
     >
       <h2 className="font-serif text-lg font-bold text-stone-900">
         Confirm speakers before extracting evidence

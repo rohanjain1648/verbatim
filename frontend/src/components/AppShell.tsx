@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { api } from "@/lib/api";
+import { API_BASE, api } from "@/lib/api";
 import type { CostSummary } from "@/lib/api-types";
 import { CostMeter } from "./CostMeter";
 
@@ -31,6 +31,7 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const [cost, setCost] = useState<CostSummary>(DEFAULT_COST);
+  const [apiDown, setApiDown] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -38,10 +39,12 @@ export function AppShell({
       api
         .getCost(projectId)
         .then((res) => {
-          if (mounted) setCost(res);
+          if (!mounted) return;
+          setCost(res);
+          setApiDown(false);
         })
         .catch(() => {
-          // ignore offline in unit tests
+          if (mounted) setApiDown(true);
         });
     };
     load();
@@ -64,17 +67,20 @@ export function AppShell({
   ];
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#1c1917]">
-      <header className="border-b border-[#e7e2da] bg-[#faf8f5]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <div className="flex items-center gap-6">
+    <div className="min-h-screen bg-ivory text-ink">
+      <header className="z-40 md:sticky md:top-0 border-b border-stone-300/70 bg-ivory/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3.5">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link
-              href={`/p/${projectId}/board`}
-              className="font-serif text-xl font-bold tracking-tight text-stone-900"
+              href="/"
+              className="flex items-baseline gap-1.5 font-serif text-[1.35rem] font-semibold tracking-tight text-stone-900"
             >
+              <span aria-hidden="true" className="font-quote text-2xl leading-none text-amber-500">
+                “
+              </span>
               Verbatim
             </Link>
-            <nav aria-label="Project navigation" className="flex flex-wrap gap-2 text-sm">
+            <nav aria-label="Project navigation" className="flex flex-wrap gap-1 text-sm">
               {navItems.map((item) => {
                 const isCurrent = active === item.key;
                 return (
@@ -82,10 +88,10 @@ export function AppShell({
                     key={item.key}
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
-                    className={`rounded px-2.5 py-1 transition-colors ${
+                    className={`rounded-full px-2.5 py-1.5 transition-colors duration-300 ease-calm ${
                       isCurrent
-                        ? "bg-stone-900 text-stone-50 font-medium"
-                        : "text-stone-700 hover:bg-stone-200/70"
+                        ? "bg-stone-900 font-medium text-stone-50"
+                        : "text-stone-700 hover:bg-stone-900/[.06] hover:text-stone-900"
                     }`}
                   >
                     {item.label}
@@ -94,15 +100,29 @@ export function AppShell({
               })}
             </nav>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="rounded border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-800">
-              Privacy: {privacyMode === "sensitive" ? "Sensitive" : "Standard"}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300 bg-white/70 px-3 py-1 text-xs font-medium text-stone-700">
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  privacyMode === "sensitive" ? "bg-amber-500" : "bg-emerald-500"
+                }`}
+              />
+              {privacyMode === "sensitive" ? "Sensitive privacy" : "Standard privacy"}
             </span>
             <CostMeter data={cost} />
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-6 py-8">{children}</main>
+      {apiDown && (
+        <div role="status" className="border-b border-amber-200 bg-amber-50">
+          <p className="mx-auto max-w-[1240px] px-6 py-2.5 text-sm text-amber-950">
+            Can&apos;t reach the Verbatim API at {API_BASE}. A free hosted backend sleeps when idle
+            and can take a minute to wake up; this page retries every few seconds.
+          </p>
+        </div>
+      )}
+      <main className="mx-auto max-w-[1240px] px-6 py-10">{children}</main>
     </div>
   );
 }

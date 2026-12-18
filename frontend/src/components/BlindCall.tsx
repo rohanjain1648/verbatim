@@ -24,7 +24,7 @@ export function BlindCall({ onLock }: BlindCallProps) {
         e.preventDefault();
         onLock(verdict, confidence);
       }}
-      className="space-y-5 rounded border border-stone-300 bg-white p-6"
+      className="space-y-5 rounded-card border border-stone-300/80 bg-white shadow-soft p-6"
     >
       <h2 className="font-serif text-xl font-bold text-stone-900">
         1. Your Blind Call (before seeing the agent’s verdict)

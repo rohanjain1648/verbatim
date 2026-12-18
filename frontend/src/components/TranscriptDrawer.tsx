@@ -81,7 +81,7 @@ export function TranscriptDrawer({ card, onClose }: TranscriptDrawerProps) {
                     {t.speaker}
                     {t.start_s !== null ? ` · ${t.start_s}s` : ""}
                   </p>
-                  <p className="font-serif text-base text-stone-900">
+                  <p className="font-quote text-[1.05rem] leading-relaxed text-stone-900">
                     {isTarget ? <Highlighted text={t.text} card={card} /> : t.text}
                   </p>
                 </li>

@@ -107,7 +107,7 @@ export default function DecisionPage() {
 
         <form
           onSubmit={handleSave}
-          className="space-y-4 rounded border border-stone-300 bg-white p-6"
+          className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-6"
         >
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium text-stone-800">
@@ -178,7 +178,7 @@ export default function DecisionPage() {
         {plan && (
           <section
             aria-label="Next interview plan"
-            className="space-y-3 rounded border border-stone-300 bg-white p-6 text-sm text-stone-900"
+            className="space-y-3 rounded-card border border-stone-300/80 bg-white shadow-soft p-6 text-sm text-stone-900"
           >
             <h2 className="font-serif text-xl font-bold">Next interviews</h2>
             <p className="text-stone-700">{plan.rationale}</p>

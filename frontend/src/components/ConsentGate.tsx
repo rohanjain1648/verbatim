@@ -41,7 +41,7 @@ export function ConsentGate({ onSubmit, children, submitDisabled }: ConsentGateP
         if (!consented || submitDisabled) return;
         onSubmit({ pseudonym, segment, relationship, language, consent: consented });
       }}
-      className="space-y-4 rounded border border-stone-300 bg-white p-5"
+      className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-5"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-medium text-stone-800">

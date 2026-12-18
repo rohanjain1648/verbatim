@@ -28,9 +28,9 @@ export function LanguageBank({ entries }: LanguageBankProps) {
           {entries.map((item) => (
             <article
               key={item.card_id}
-              className="space-y-1.5 rounded border border-stone-300 bg-white p-4"
+              className="space-y-1.5 rounded-card border border-stone-300/80 bg-white shadow-soft p-4"
             >
-              <blockquote className="font-serif text-base text-stone-900">
+              <blockquote className="font-quote text-[1.05rem] leading-relaxed text-stone-900">
                 “{item.quote}”
               </blockquote>
               <p className="text-xs text-stone-600">

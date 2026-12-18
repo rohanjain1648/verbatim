@@ -160,7 +160,7 @@ export default function InterviewsPage() {
         </h1>
 
         {mode === "hosted" ? (
-          <div className="space-y-4 rounded border border-stone-300 bg-white p-5">
+          <div className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-5">
             <h2 className="font-serif text-lg font-semibold text-stone-900">
               Try a live run on an uncached Fournil interview
             </h2>
@@ -235,7 +235,7 @@ export default function InterviewsPage() {
             <p className="text-sm text-stone-700">No interviews yet.</p>
           )}
           {interviews.map((iv) => (
-            <article key={iv.id} className="space-y-3 rounded border border-stone-300 bg-white p-4">
+            <article key={iv.id} className="space-y-3 rounded-card border border-stone-300/80 bg-white shadow-soft p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="font-medium text-stone-900">
                   #{iv.id} · {iv.pseudonym} · {iv.segment} · {iv.relationship.replace("_", " ")}

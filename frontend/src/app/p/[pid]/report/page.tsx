@@ -59,7 +59,7 @@ export default function ReportPage() {
           </p>
         )}
 
-        <pre className="whitespace-pre-wrap rounded border border-stone-300 bg-white p-5 font-serif text-sm leading-relaxed text-stone-900">
+        <pre className="whitespace-pre-wrap rounded-card border border-stone-300/80 bg-white shadow-soft p-5 font-sans text-sm leading-relaxed text-stone-900">
           {markdown || "Loading evidence report..."}
         </pre>
 

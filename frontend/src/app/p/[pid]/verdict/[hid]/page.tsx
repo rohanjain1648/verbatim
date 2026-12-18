@@ -141,7 +141,7 @@ export default function VerdictPage() {
 
             <form
               onSubmit={handleSaveFinal}
-              className="space-y-4 rounded border border-stone-300 bg-white p-6"
+              className="space-y-4 rounded-card border border-stone-300/80 bg-white shadow-soft p-6"
             >
               <h2 className="font-serif text-xl font-bold text-stone-900">
                 3. Your Final Verdict

@@ -7,19 +7,27 @@
 }
 
 body {
-  background-color: #faf8f5;
-  color: #1c1917;
-  font-feature-settings: "tnum" 1;
+  background-color: #f7f3eb;
+  color: #1f1f1f;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background-color: #fed7aa;
-  color: #1c1917;
+  background-color: #dfe7df;
+  color: #1f1f1f;
 }
 
 :focus-visible {
-  outline: 2px solid #7c2d12;
-  outline-offset: 2px;
+  outline: 2px solid #6b7f6e;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
