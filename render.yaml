@@ -1,0 +1,20 @@
+# Render Blueprint for the hosted Verbatim backend (free web service).
+# Render dashboard -> New -> Blueprint -> pick this repo. It asks for VERBATIM_GROQ_API_KEY once.
+services:
+  - type: web
+    name: verbatim-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: VERBATIM_MODE
+        value: hosted
+      - key: VERBATIM_CORS_ORIGIN_REGEX
+        value: https://verbatim[a-z0-9-]*\.vercel\.app
+      - key: VERBATIM_GROQ_API_KEY
+        sync: false
