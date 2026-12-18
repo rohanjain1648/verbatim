@@ -368,7 +368,7 @@ make frugality-table        # Renders evals/results/FRUGALITY.md from recorded r
 │       └── lib/                       # Typed API client (api.ts), session/BYO key, screen telemetry
 ├── data/fournil/                      # Fournil project.yaml, scripts/, transcripts/, extra/, audio/, ground_truth.yaml
 ├── evals/                             # metrics.py, run_eval.py, results/FRUGALITY.md
-├── scripts/                           # scripts_to_vtt.py, tts_render.py, build_demo_seed.py, airplane_check.py, disclosure_stats.py
+├── scripts/                           # scripts_to_vtt.py, tts_render.py, build_demo_seed.py, airplane_check.py, disclosure_stats.py, deploy_space.py, render_architecture.py
 ├── space/README.md                    # Hugging Face Space Docker configuration card
 ├── docs/                              # Architecture, AI_DISCLOSURE, HUMAN_JUDGMENT, RESPONSIBLE_AI, TIME_SAVED, study/
 ├── docker-compose.yml                 # Full local stack: ollama + ollama-pull + backend + frontend
