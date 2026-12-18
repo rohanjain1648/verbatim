@@ -2,7 +2,7 @@
 
 Usage: python scripts/deploy_space.py [owner/space-name] [--cors-regex REGEX]
 
-Needs `hf auth login` (or HF_TOKEN) and a real `data/demo_seed.db` built by `make demo-seed`.
+Needs `hf auth login` (or HF_TOKEN in the environment or .env) and a real `data/demo_seed.db` built by `make demo-seed`.
 The shared Groq key is read from VERBATIM_GROQ_API_KEY (environment or .env) and stored as a
 Space secret; it is never printed or written into the uploaded files.
 """
@@ -24,13 +24,14 @@ SKIP = shutil.ignore_patterns(
 )
 
 
-def read_groq_key() -> str | None:
-    key = os.environ.get("VERBATIM_GROQ_API_KEY")
+def read_env(var: str) -> str | None:
+    """Read `var` from the environment, falling back to the repo's .env file."""
+    key = os.environ.get(var)
     env_file = ROOT / ".env"
     if not key and env_file.exists():
         for line in env_file.read_text(encoding="utf-8").splitlines():
             name, _, value = line.partition("=")
-            if name.strip() == "VERBATIM_GROQ_API_KEY":
+            if name.strip() == var:
                 key = value.strip().strip("\"'")
     return key or None
 
@@ -57,13 +58,13 @@ def main() -> None:
     if not (ROOT / "data" / "demo_seed.db").exists():
         raise SystemExit("data/demo_seed.db is missing: run `make demo-seed` first (needs a model).")
 
-    api = HfApi()
+    api = HfApi(token=read_env("HF_TOKEN"))  # None falls back to `hf auth login`
     repo_id = args.repo_id or f"{api.whoami()['name']}/verbatim"
     stage()
     api.create_repo(repo_id, repo_type="space", space_sdk="docker", exist_ok=True)
     api.upload_folder(repo_id=repo_id, repo_type="space", folder_path=STAGE)
     api.add_space_variable(repo_id, "VERBATIM_CORS_ORIGIN_REGEX", args.cors_regex)
-    key = read_groq_key()
+    key = read_env("VERBATIM_GROQ_API_KEY")
     if key:
         api.add_space_secret(repo_id, "VERBATIM_GROQ_API_KEY", key)
     else:
