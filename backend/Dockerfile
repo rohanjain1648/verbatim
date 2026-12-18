@@ -20,8 +20,11 @@ RUN useradd -m -u 1000 user && chown -R user:user /app/data
 USER user
 ENV HOME=/home/user HF_HOME=/home/user/.cache/huggingface
 
-# The Hugging Face Space runs hosted sandboxes; docker-compose overrides this with "local".
-ENV VERBATIM_MODE=hosted
+# The hosted demo runs per-visitor sandboxes; docker-compose overrides this with "local".
+# The CORS default lets the Vercel frontend (production and preview URLs) call this API.
+ENV VERBATIM_MODE=hosted \
+    VERBATIM_CORS_ORIGIN_REGEX="https://verbatim[a-z0-9-]*[.]vercel[.]app"
 EXPOSE 7860
 
-CMD ["uvicorn", "verbatim.api.main:app", "--app-dir", "/app/backend", "--host", "0.0.0.0", "--port", "7860"]
+# Hosts such as Render pass the port in $PORT; Hugging Face Spaces use 7860.
+CMD ["sh", "-c", "exec uvicorn verbatim.api.main:app --app-dir /app/backend --host 0.0.0.0 --port ${PORT:-7860}"]
