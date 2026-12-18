@@ -23,3 +23,6 @@ frontend/playwright-report/
 scratch_pytest.txt
 .vercel
 .space-build/
+
+# Local submission zip
+verbatim-submission.zip
