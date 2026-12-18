@@ -332,6 +332,13 @@ make frugality-table        # Renders evals/results/FRUGALITY.md from recorded r
 - **Targets:** Extraction recall `≥ 0.80`, Level within-one accuracy `≥ 0.85`, Tokens per interview `≤ 15,000`.
 - **Current status:** See [`evals/results/FRUGALITY.md`](evals/results/FRUGALITY.md). No fabricated numbers are committed; run `make eval` with a live model to populate `evals/results/`.
 
+### 10.3 Estimates (Not Yet Measured)
+
+Both figures below are estimates built from counted inputs and stated assumptions, with the arithmetic shown in the linked files. Measured numbers will replace them.
+
+- **Calls and tokens per run** ([`docs/AI_DISCLOSURE.md`](docs/AI_DISCLOSURE.md) §2): one interview takes about **4–5 model calls and roughly 10,000 tokens** (range 6,000–15,000). The full Fournil workflow (8 interviews, 3 verdict rounds, next-steps planning) takes about **55 calls and roughly 100,000 tokens** (range 70,000–150,000), at €0.00 on Groq's free tier or local Ollama. Prompt sizes and call counts come from the code; answer lengths are assumed, and hidden reasoning tokens are not included. `python scripts/disclosure_stats.py data/demo_seed.db` prints the measured figures once the demo data is built with a real model.
+- **Time saved** ([`docs/TIME_SAVED.md`](docs/TIME_SAVED.md)): for 6 interviews checked against 3 hypotheses, manual reading, copying and counting drops from about **2 hours to about 20 minutes**. After the ~8 minutes of deliberate thinking Verbatim adds (blind call, steelman), the net saving is about **1.5 hours, or roughly 15 minutes per interview** (range 1 h 10 min to 2 h 10 min). A timed study ([`docs/study/PROTOCOL.md`](docs/study/PROTOCOL.md)) will replace this estimate.
+
 ---
 
 ## 11. Repository Structure
@@ -398,10 +405,10 @@ npx playwright test e2e/a11y.spec.ts
 
 ## 13. Submission & Governance Documents
 
-- **[docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md):** Runtime models, provider roles, free-tier/open-weight plans, `trains_on_inputs` policies, `scripts/disclosure_stats.py` integration, and build-time AI disclosure.
+- **[docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md):** Runtime models, provider roles, free-tier/open-weight plans, `trains_on_inputs` policies, `scripts/disclosure_stats.py` integration, an estimate of calls and tokens per run, and build-time AI disclosure.
 - **[docs/HUMAN_JUDGMENT.md](docs/HUMAN_JUDGMENT.md):** All 10 human checkpoints mapped by *Agent Does / Human Decides / Why It Stays Human*.
 - **[docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md):** Synthetic data & consent gate, Presidio + spaCy PII handling, privacy modes, audio deletion, cultural/linguistic biases, and failure analysis.
-- **[docs/TIME_SAVED.md](docs/TIME_SAVED.md) & [docs/study/PROTOCOL.md](docs/study/PROTOCOL.md):** Before/after workflow comparison, between-subjects study protocol, `manual_template.csv`, and live `/thinking-time` telemetry definitions.
+- **[docs/TIME_SAVED.md](docs/TIME_SAVED.md) & [docs/study/PROTOCOL.md](docs/study/PROTOCOL.md):** Time-saved estimate with the arithmetic shown, before/after workflow comparison, between-subjects study protocol, `manual_template.csv`, and live `/thinking-time` telemetry definitions.
 - **[docs/REUSE.md](docs/REUSE.md):** Declaration of reused patterns and pre-kickoff design specs.
 - **[docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) & [docs/DEVPOST.md](docs/DEVPOST.md):** 3-minute demonstration script and Devpost submission text.
 
